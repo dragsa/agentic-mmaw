@@ -7,3 +7,6 @@ out/
 
 .claude/settings.local.json
 .env
+
+node_modules/
+mmaw-fe/dist/
