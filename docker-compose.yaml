@@ -1,13 +1,13 @@
 services:
-  app:
+  mmaw-be:
     build:
-      context: .
+      context: ./mmaw-be
       dockerfile: Dockerfile
     ports:
       - "8080:8080"
     environment:
-      DB_URL: jdbc:postgresql://postgres:5432/app
-      DB_USER: app
+      DB_URL: jdbc:postgresql://postgres:5432/mmaw_db
+      DB_USER: mmaw_admin
       DB_PASSWORD: ${DB_PASSWORD:-local_dev_password}
     depends_on:
       postgres:
@@ -16,15 +16,15 @@ services:
   postgres:
     image: postgres:17-alpine
     environment:
-      POSTGRES_DB: app
-      POSTGRES_USER: app
+      POSTGRES_DB: mmaw_db
+      POSTGRES_USER: mmaw_admin
       POSTGRES_PASSWORD: ${DB_PASSWORD:-local_dev_password}
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      test: ["CMD-SHELL", "pg_isready -U mmaw_admin -d mmaw_db"]
       interval: 5s
       timeout: 3s
       retries: 10
