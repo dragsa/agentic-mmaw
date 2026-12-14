@@ -52,10 +52,14 @@ work in an area or creating its first files, read its rules explicitly.
 
 ## API Contract
 
-- The OpenAPI document is the single source of truth for the REST API. Check
-  backend responses and frontend schemas and fakes against it.
-- Return errors as a list, each with a stable machine-readable code and, where
-  relevant, the field it refers to.
+- Give each protocol we expose one machine-readable contract, such as the
+  OpenAPI document for REST or the tool schemas for MCP. Check the provider and
+  every consumer and fake in this repository against it: otherwise each side
+  passes its own tests while they disagree.
+- Let callers tell failures apart without parsing text: report every problem,
+  each with a stable code and, where relevant, the field it refers to. Carry
+  this in the protocol's own error mechanism, because its clients look for
+  failures only there.
 - Send exact moments as ISO 8601 with an offset. Send recurring dose times as
   local time plus an IANA time zone, never as a UTC instant.
 

@@ -26,7 +26,9 @@ there. Run these from `mmaw-be/`.
 - **Formatting Check:** `./gradlew ktlintCheck`
 - **Run Locally:** `./gradlew run`
 
-Always use the Gradle Wrapper: a global Gradle may differ in version.
+- Always use the Gradle Wrapper: a global Gradle may differ in version.
+- Name additional test source sets `*Test` (such as `liveTest`), so the test
+  rules load for them too.
 
 ## Language
 
