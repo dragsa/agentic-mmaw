@@ -25,7 +25,7 @@ tests), propose it and ask: it is costly to reverse later.
 
 ## Commands
 
-`mmaw-fe/` is the package root: `package.json` and the lockfile live there.
+`mmaw-fe/` is the package root: `package.json` and the lockfile belong there.
 Run commands from `mmaw-fe/`.
 
 - Use the scripts in `package.json`, run with npm: a second package manager
@@ -40,7 +40,6 @@ Run commands from `mmaw-fe/`.
   exhaustively, so a new state becomes a compile error.
 - Avoid `any`, non-null `!`, and unchecked `as` casts: they disable the checks
   we rely on. Use `unknown` and narrow it.
-- Follow existing project conventions consistently.
 
 ## Errors
 

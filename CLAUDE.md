@@ -14,9 +14,6 @@ conventions live in `.claude/rules/`:
 Keep area-specific code and build files inside their folder; the repository root
 is for what spans both, such as Docker Compose and documentation.
 
-These load automatically only when a matching file is read. Before planning
-work in an area or creating its first files, read its rules explicitly.
-
 ## Dependencies & Versions
 
 - Take versions from the build files (version catalog, Gradle toolchain,
@@ -45,7 +42,6 @@ work in an area or creating its first files, read its rules explicitly.
 - Prefer composition over inheritance.
 - Prefer explicit dependencies over hidden global state.
 - Introduce abstractions only when justified by actual requirements.
-- Avoid speculative generalization and premature optimization.
 - Keep entry points (REST, MCP, scheduled jobs, etc.) as thin adapters over
   shared application services: duplicated business logic will diverge and
   give different answers to the same question.
@@ -79,15 +75,11 @@ work in an area or creating its first files, read its rules explicitly.
 
 ## Coding Agent Guidelines
 
-- Inspect relevant code and documentation before implementation.
-- Follow existing project structure and conventions.
 - Prefer the smallest coherent change that satisfies the requirements.
 - Preserve unrelated user changes.
 - Avoid unnecessary refactoring and formatting changes.
 - Do not introduce placeholder implementations without disclosure.
 - Do not weaken validation or security constraints.
-- Run relevant verification commands before completing changes.
-- Report verification results accurately.
 - Explicitly identify unresolved issues and assumptions.
 
 ## Out of Bounds

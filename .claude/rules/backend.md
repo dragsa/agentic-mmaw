@@ -16,7 +16,7 @@ paths:
 
 ## Commands
 
-`mmaw-be/` is the Gradle root: the wrapper, settings, and version catalog live
+`mmaw-be/` is the Gradle root: the wrapper, settings, and version catalog belong
 there. Run these from `mmaw-be/`.
 
 - **Compile:** `./gradlew classes testClasses`
@@ -34,8 +34,7 @@ Always use the Gradle Wrapper: a global Gradle may differ in version.
 - Use sealed interfaces for closed hierarchies and exhaustive `when`.
 - Model invariants through types where practical.
 - Avoid `!!`, unsafe casts, and unchecked assumptions.
-- Avoid unnecessary functional abstractions.
-- Follow existing project conventions consistently.
+- Avoid unnecessary functional abstractions when using Arrow.
 
 ## Errors
 
@@ -76,4 +75,3 @@ Always use the Gradle Wrapper: a global Gradle may differ in version.
   holds pooled connections and locks. Re-check any state that may have
   changed before writing the result.
 - Use parameterized queries.
-- Avoid unnecessary database round trips.
