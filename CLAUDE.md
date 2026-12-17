@@ -79,15 +79,11 @@ work in an area or creating its first files, read its rules explicitly.
 
 ## Coding Agent Guidelines
 
-- Inspect relevant code and documentation before implementation.
-- Follow existing project structure and conventions.
 - Prefer the smallest coherent change that satisfies the requirements.
 - Preserve unrelated user changes.
 - Avoid unnecessary refactoring and formatting changes.
 - Do not introduce placeholder implementations without disclosure.
 - Do not weaken validation or security constraints.
-- Run relevant verification commands before completing changes.
-- Report verification results accurately.
 - Explicitly identify unresolved issues and assumptions.
 
 ## Out of Bounds
