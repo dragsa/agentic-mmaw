@@ -1,3 +1,5 @@
+@CLAUDE.ak.md
+
 # Project: MMAW — My Meds Actually Work
 
 Personal Adaptive Medication Planning platform combining agentic

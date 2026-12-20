@@ -26,9 +26,22 @@ there. Run these from `mmaw-be/`.
   Without the module, the build fails in every other module that has tests but no match.
 - **Static Analysis:** `./gradlew detekt`
 - **Formatting Check:** `./gradlew ktlintCheck`
+- **Formatting Fix:** `./gradlew ktlintFormat`, and for `build-logic`
+  `./gradlew :build-logic:ktlintFormat`
 - **Run Locally:** `./gradlew run`
 
 Always use the Gradle Wrapper: a global Gradle may differ in version.
+
+In the Claude Code sandbox:
+
+- Give Java a writable temp folder first, or Gradle fails with `Operation not
+  permitted`:
+  `export JAVA_TOOL_OPTIONS="$JAVA_TOOL_OPTIONS -Djava.io.tmpdir=$TMPDIR"`
+- `ktlintCheck` ("Failed to run Gradle Worker Daemon") and Testcontainers tests
+  ("Could not find a valid Docker environment") cannot run there. These are not
+  project faults: ask the user to run them.
+- Java ignores `HTTPS_PROXY`, so downloading new dependencies fails until the
+  same proxy is passed as `-Dhttps.proxy*` properties in `GRADLE_OPTS`.
 
 ## Language
 
@@ -59,6 +72,9 @@ Always use the Gradle Wrapper: a global Gradle may differ in version.
   they reach application services.
 - Keep framework, database, and SDK types inside the adapter that uses them,
   so replacing a library does not touch domain logic.
+- Declare a library as `api` when its types appear in a module's public
+  signatures, otherwise as `implementation`. If it stays hidden, other modules
+  compile only by accident or against a different version.
 
 ## Coroutines
 
