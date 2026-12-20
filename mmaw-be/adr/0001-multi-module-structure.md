@@ -50,7 +50,21 @@ Any module may also use `common`, which depends on no other module.
     without one, and `app` mounts those routes behind the check. The two modules
     stay independent, and there is only one check to maintain.
 11. **Build setup:** shared build configuration lives in convention plugins, and
-    each module applies the ones it needs in its own Gradle file.
+    each module applies the ones it needs in its own Gradle file. The plugins
+    are in `build-logic`, a separate Gradle build that `settings.gradle.kts`
+    includes, because Gradle must compile them before it reads the module files
+    that apply them. `build-logic` is not an application module, so it is not in
+    the table above.
+
+### Rejected
+
+- **`subprojects { }` in the root Gradle file**, instead of convention plugins:
+  shorter, but the root would configure every module from outside. A module's
+  own file would not show what it is, and every difference between modules would
+  become a special case in the root.
+- **`buildSrc`**, instead of `build-logic`: it would also work, and the
+  difference is small. `build-logic` is included explicitly, while Gradle adds
+  `buildSrc` to every build script because of its folder name.
 
 ### Out of scope for now
 
@@ -67,6 +81,9 @@ Any module may also use `common`, which depends on no other module.
   that MCP requests without a valid key are rejected.
 - The OpenAPI document and the API types live in different modules, so `http`
   needs tests that compare its responses with the document.
+- `build-logic` adds a compile step to clean builds and whenever a convention
+  plugin changes. The plugins look up version catalog entries by name, so a typo
+  only shows up when Gradle runs.
 
 ## Notes to future self
 

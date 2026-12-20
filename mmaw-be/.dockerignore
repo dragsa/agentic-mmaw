@@ -1,6 +1,6 @@
 .git
-.gradle
-.kotlin
+**/.gradle
+**/.kotlin
 .idea
 .claude
 **/build

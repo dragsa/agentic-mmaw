@@ -14,7 +14,7 @@ WORKDIR /app
 RUN groupadd --system app \
     && useradd --system --gid app app
 
-COPY --from=build /app/build/libs/*-all.jar app.jar
+COPY --from=build /app/app/build/libs/*-all.jar app.jar
 
 USER app
 
