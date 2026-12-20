@@ -21,7 +21,9 @@ there. Run these from `mmaw-be/`.
 
 - **Compile:** `./gradlew classes testClasses`
 - **Run All Tests:** `./gradlew test`
-- **Run Specific Test:** `./gradlew test --tests "<fully-qualified-test-name>"`
+- **Run Specific Test:**
+  `./gradlew :<module>:test --tests "<fully-qualified-test-name>"`.\
+  Without the module, the build fails in every other module that has tests but no match.
 - **Static Analysis:** `./gradlew detekt`
 - **Formatting Check:** `./gradlew ktlintCheck`
 - **Run Locally:** `./gradlew run`
