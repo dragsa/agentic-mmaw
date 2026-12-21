@@ -13,6 +13,12 @@ conventions live in `.claude/rules/`:
 - **`mmaw-be/`:** `backend.md`, `backend-tests.md`, `migrations.md`
 - **`mmaw-fe/`:** `frontend.md`, `frontend-tests.md`
 
+Rules load when a matching file is opened with Read, Write, or Edit. Before
+changing files in an area only from the shell, read its rules yourself.
+
+Architecture decisions live in each area's `adr/` folder. Read the relevant ones
+before a structural change. To reverse one, add a new ADR that supersedes it.
+
 Keep area-specific code and build files inside their folder; the repository root
 is for what spans both, such as Docker Compose and documentation.
 
@@ -24,6 +30,8 @@ is for what spans both, such as Docker Compose and documentation.
 - When bumping a language runtime, update the build configuration and Docker
   images together, because a mismatch only surfaces at container build or
   startup.
+- When bumping the PostgreSQL image in `docker-compose.yaml`, update the
+  Testcontainers tests in `mmaw-be/` too: each repeats the image name.
 - Prefer stable dependency releases.
 - Do not introduce or upgrade dependencies without justification.
 
@@ -43,15 +51,15 @@ is for what spans both, such as Docker Compose and documentation.
 - Isolate side effects behind explicit boundaries.
 - Prefer composition over inheritance.
 - Prefer explicit dependencies over hidden global state.
-- Introduce abstractions only when justified by actual requirements.
 - Keep entry points (REST, MCP, scheduled jobs, etc.) as thin adapters over
   shared application services: duplicated business logic will diverge and
   give different answers to the same question.
 
 ## API Contract
 
-- The OpenAPI document is the single source of truth for the REST API. Check
-  backend responses and frontend schemas and fakes against it.
+- The OpenAPI document (`mmaw-be/http/src/main/resources/openapi.yaml`, written
+  by hand) is the single source of truth for the REST API. Check backend
+  responses and frontend schemas and fakes against it.
 - Return errors as a list, each with a stable machine-readable code and, where
   relevant, the field it refers to.
 - Send exact moments as ISO 8601 with an offset. Send recurring dose times as
@@ -77,9 +85,7 @@ is for what spans both, such as Docker Compose and documentation.
 
 ## Coding Agent Guidelines
 
-- Prefer the smallest coherent change that satisfies the requirements.
 - Preserve unrelated user changes.
-- Avoid unnecessary refactoring and formatting changes.
 - Do not introduce placeholder implementations without disclosure.
 - Do not weaken validation or security constraints.
 - Explicitly identify unresolved issues and assumptions.

@@ -28,7 +28,10 @@ there. Run these from `mmaw-be/`.
 - **Formatting Check:** `./gradlew ktlintCheck`
 - **Formatting Fix:** `./gradlew ktlintFormat`, and for `build-logic`
   `./gradlew :build-logic:ktlintFormat`
-- **Run Locally:** `./gradlew run`
+- **Run Locally:** `./gradlew run`. It needs PostgreSQL
+  (`docker compose up -d postgres` from the repository root) and `DB_URL`,
+  `DB_USER`, and `DB_PASSWORD`. Take the values from `docker-compose.yaml`, with
+  `localhost` as the host in `DB_URL`.
 
 Always use the Gradle Wrapper: a global Gradle may differ in version.
 
@@ -39,9 +42,23 @@ In the Claude Code sandbox:
   `export JAVA_TOOL_OPTIONS="$JAVA_TOOL_OPTIONS -Djava.io.tmpdir=$TMPDIR"`
 - `ktlintCheck` ("Failed to run Gradle Worker Daemon") and Testcontainers tests
   ("Could not find a valid Docker environment") cannot run there. These are not
-  project faults: ask the user to run them.
+  project faults: ask the user to run them. Run tests that need no container by
+  module or class, such as `./gradlew :http:test`.
 - Java ignores `HTTPS_PROXY`, so downloading new dependencies fails until the
   same proxy is passed as `-Dhttps.proxy*` properties in `GRADLE_OPTS`.
+
+## Modules
+
+`mmaw-be/adr/0001-multi-module-structure.md` defines what each module contains
+and which modules it may depend on.
+
+- The build does not enforce that table: check it before adding a
+  `project(...)` dependency.
+- `core` may use Koin, an accepted exception to framework-free domain logic.
+- Before adding the first tests to a module, apply the `mmaw.kotlin-tests`
+  plugin in its build file instead of declaring Kotest there.
+- Read the ADR's MCP notes before adding the MCP endpoint: the SDK's default
+  setup would leave it without authentication.
 
 ## Language
 
@@ -89,6 +106,8 @@ In the Claude Code sandbox:
 ## Database access
 
 - Define transaction boundaries explicitly.
+- Put migrations in `mmaw-be/data/src/main/resources/db/migration/`, the folder
+  Flyway reads by default.
 - Keep slow or unbounded work (network, LLM, solver) outside transactions: it
   holds pooled connections and locks. Re-check any state that may have
   changed before writing the result.

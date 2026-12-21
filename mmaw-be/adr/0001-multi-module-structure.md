@@ -19,7 +19,7 @@ database, the entry points, and LLM integrations.
 | `core` | Domain types, services including the planner, repository and transaction interfaces | – |
 | `data` | Tables, repository implementations, database connection, migrations | `core` |
 | `protocol` | Serializable API types | – |
-| `http` | Routes, authentication and authorization, protocol-to-domain mapping, OpenAPI document | `core`, `protocol` |
+| `http` | Routes, protocol-to-domain mapping, OpenAPI document | `core`, `protocol` |
 | `mcp` | MCP tools and their routes | `core` |
 | `research` | Agentic research: LLM and external medical sources | `core` |
 | `app` | Entry point, configuration loading, assembly of all modules | all |
@@ -42,19 +42,14 @@ Any module may also use `common`, which depends on no other module.
    as a jar.
 6. **MCP and research:** both are modules. Their folders are placeholders for
    now.
-7. **Authentication and authorization:** both live in `http`. Clients send an
-   API key as a bearer token.
-8. **Planner:** a package in `core`, because it is a service like the others.
-9. **OpenAPI document:** owned by `http`, in `http/src/main/resources`.
-10. **MCP access:** `http` defines the API key check, `mcp` exposes plain routes
-    without one, and `app` mounts those routes behind the check. The two modules
-    stay independent, and there is only one check to maintain.
-11. **Build setup:** shared build configuration lives in convention plugins, and
-    each module applies the ones it needs in its own Gradle file. The plugins
-    are in `build-logic`, a separate Gradle build that `settings.gradle.kts`
-    includes, because Gradle must compile them before it reads the module files
-    that apply them. `build-logic` is not an application module, so it is not in
-    the table above.
+7. **Planner:** a package in `core`, because it is a service like the others.
+8. **OpenAPI document:** owned by `http`, in `http/src/main/resources`.
+9. **Build setup:** shared build configuration lives in convention plugins, and
+   each module applies the ones it needs in its own Gradle file. The plugins
+   are in `build-logic`, a separate Gradle build that `settings.gradle.kts`
+   includes, because Gradle must compile them before it reads the module files
+   that apply them. `build-logic` is not an application module, so it is not in
+   the table above.
 
 ### Rejected
 
@@ -76,9 +71,6 @@ Any module may also use `common`, which depends on no other module.
   independent of frameworks and infrastructure" in `CLAUDE.md`.
 - `protocol` must not depend on `core`, or every consumer of the jar would pull
   in the domain. If it uses `common`, `common` has to be published with it.
-- Services in `core` do not check access and trust their caller. `app` must
-  mount every route that reaches them behind the API key check, and needs a test
-  that MCP requests without a valid key are rejected.
 - The OpenAPI document and the API types live in different modules, so `http`
   needs tests that compare its responses with the document.
 - `build-logic` adds a compile step to clean builds and whenever a convention
@@ -87,26 +79,18 @@ Any module may also use `common`, which depends on no other module.
 
 ## Notes to future self
 
-### MCP endpoint: authentication and `ContentNegotiation`
+### MCP endpoint: `ContentNegotiation`
 
 Checked in the MCP Kotlin SDK source at commit `59fa923` (2026-12-11).
 
-**Authentication.** Do not use `Application.mcpStreamableHttp`. It registers its
-own routes at the application root, so `app` cannot mount it inside
-`authenticate { }`, and the endpoint would be open. Declare the `/mcp` routes in
-`mcp` and pass calls to `StreamableHttpServerTransport`, as the SDK's
-`simple-streamable-server` sample does when authentication is on. These routes
-also need Ktor's `SSE` plugin. `Route.mcp` can be nested, but uses the
-deprecated SSE transport.
-
-**`ContentNegotiation`.** `http` and `mcp` run on one server and both need this
-plugin. Decide in `app` who installs it before adding the first MCP tool:
+`http` and `mcp` run on one server and both need this plugin. Decide in `app`
+who installs it before adding the first MCP tool:
 
 - MCP needs `json(McpJson)`. Other settings can make its responses fail to
   serialize at runtime.
-- With our own routes, the SDK does not install the plugin for us.
-  `mcpStreamableHttp` does, so calling it before our own
-  `install(ContentNegotiation)` makes ours fail as a duplicate.
+- With our own routes, which [0002](0002-access-control.md) requires, the SDK
+  does not install the plugin for us. `mcpStreamableHttp` does, so calling it
+  before our own `install(ContentNegotiation)` makes ours fail as a duplicate.
 
 ### Running a single test
 
@@ -125,8 +109,3 @@ Checked with Gradle 9.9.4.
   `app/build/libs`. Update the `COPY` path in the `Dockerfile`.
 - Flyway finds its PostgreSQL support through a `META-INF/services` file. Check
   that it survives jar merging by starting the container. Not verified yet.
-
-## Open points
-
-- **API keys:** how they are issued, stored, and linked to a user. A separate
-  ADR will follow.

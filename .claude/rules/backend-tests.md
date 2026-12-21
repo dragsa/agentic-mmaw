@@ -10,6 +10,8 @@ paths:
 - Use property-based tests for deterministic logic and invariants, and
   data-driven tests for multiple input scenarios.
 - Use kotlinx-coroutines-test for coroutines and testApplication for endpoints.
+- Cover every new route in `OpenApiContractTest`: nothing else compares
+  responses with the OpenAPI document.
 - Fake external services at the lowest layer we control, so our serialization
   and error handling still run: MockEngine for Ktor clients, a local stub
   server for SDKs with their own HTTP client.
