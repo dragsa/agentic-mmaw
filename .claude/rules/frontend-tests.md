@@ -5,6 +5,8 @@ paths:
   - "mmaw-fe/**/*.spec.ts"
   - "mmaw-fe/**/*.spec.tsx"
   - "mmaw-fe/**/test/**"
+  - "mmaw-fe/vite.config.*"
+  - "mmaw-fe/vitest.config.*"
 ---
 
 # Frontend tests

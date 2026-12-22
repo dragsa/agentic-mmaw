@@ -17,7 +17,7 @@ paths:
 - **Forms and validation:** React Hook Form, Zod (also for API responses)
 - **HTTP:** one `fetch` wrapper in the API layer
 - **Build:** Vite, npm
-- **Testing:** Vitest, Testing Library, MSW
+- **Testing:** Vitest, Testing Library, MSW, fast-check
 
 Start on current stable majors that are compatible with each other. If a choice
 is not listed here (such as the schedule timeline, charts, or real-browser
